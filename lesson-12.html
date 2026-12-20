@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="台中駕駛模擬器第 12 關的 46 秒實錄。選擇六個關鍵時刻，從駕駛座、左鏡和俯視畫面找出同時發生的車門與來車風險。">
+<link rel="icon" type="image/svg+xml" href="./drive.svg">
+<title>路邊車門突然開啟 · 台中駕駛模擬器</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101619;color:#eff6f8;font:16px/1.55 -apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei",sans-serif;color-scheme:dark}
+main{width:min(1450px,93%);margin:0 auto;padding:clamp(12px,3.6vh,42px) 0 22px}
+header,header div,footer,button{display:flex;align-items:center;gap:12px}
+header,footer{justify-content:space-between}
+header{margin-bottom:clamp(12px,3vh,28px)}
+header img{width:42px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(21px,2.25vw,31px);line-height:1.35;letter-spacing:.02em}
+h2{font-size:20px;line-height:1.48;letter-spacing:.01em;margin:0 0 12px}
+small{color:#9cb1bb;font-size:14px}
+a{color:#9ae6c1;text-decoration:none}
+a:hover{text-decoration:underline}
+header a{display:block;white-space:nowrap;background:#1a694d;color:white;border:1px solid #80c7a570;border-radius:10px;padding:10px 16px;font-weight:600}
+article{display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,25vw,398px);gap:clamp(20px,2.4vw,36px);align-items:start}
+figure{margin:0}
+video,figure>img{width:100%;background:black;aspect-ratio:1.6;object-fit:contain;border-radius:14px;vertical-align:middle}
+aside{display:flex;flex-direction:column;gap:20px}
+nav{display:grid;gap:7px}
+button{font:inherit;background:#1a242b;border:1px solid #34434c;border-radius:10px;padding:11px 14px;line-height:1.35;color:#e0e9ee;cursor:pointer;text-align:left}
+button b{font-size:14px;color:#92a8b5;font-weight:500;font-variant-numeric:tabular-nums}
+button span{margin-left:auto}
+button[aria-pressed=true]{background:#173d33;border-color:#63bc94;font-weight:600}
+button[aria-pressed=true] b,button[aria-pressed=true] span{color:#a1f4ce}
+button:hover{border-color:#a5d5c4}
+:focus-visible{outline:3px solid #a0d3ff;outline-offset:3px}
+details{border-top:1px solid #344148;padding-top:10px}
+summary{font-size:15px;color:#a8f1cf;cursor:pointer;padding:2px 0}
+details p,figcaption{font-size:15px;color:#c2d0d6;line-height:1.7;margin-top:10px}
+footer{margin:20px 0 0;border-top:1px solid #2c383e;padding-top:15px;flex-wrap:wrap;color:#9fb3bc;font-size:14px}
+footer div{display:flex;gap:18px}
+@media(max-width:940px){article{display:block}figure{margin-bottom:16px}nav{grid-template-columns:repeat(2,1fr)}aside{gap:14px}button{font-size:14.5px;gap:6px;padding:10px;min-height:44px}button b{font-size:12px}video,figure>img{max-height:56vh}header img{display:none}header a{padding:8px 12px;font-size:14px}h1{font-size:19px}h2{font-size:18px}small{font-size:12px}figcaption{font-size:14px}}
+@media(max-width:520px){button span,header a span{display:none}button{padding:8px 6px;font-size:14px;justify-content:center}footer{gap:6px}}
+@media(max-width:365px){h1{font-size:17px}button b{display:none}header a{padding:7px 9px}}
+#resume{display:inline-flex;margin:8px 8px 0 0;background:#164836;color:#b5efda;border-color:#4a967b;padding:8px 13px;font-weight:600;font-size:15px}
+#resume[hidden]{display:none}
+#resume:not([hidden])+#tip{display:none}
+#resume:not([hidden])~.step{display:inline}
+.step{display:none}
+video:not([controls]){cursor:pointer}
+@media(max-width:940px) and (min-width:660px) and (orientation:landscape){
+main{width:96%;padding:8px 0}
+header{margin-bottom:8px}
+header section{display:flex;gap:10px;align-items:center}
+article{display:grid;grid-template-columns:minmax(0,1fr) 258px;gap:14px}
+figure{margin:0}
+video,figure>img{max-height:none}
+aside{gap:10px}
+nav{gap:5px}
+nav button{min-height:38px;justify-content:center;padding:6px 4px;font-size:13px}
+nav button span{display:none}
+h1{font-size:16px}
+h2{font-size:16px;margin-bottom:7px}
+details,details p{font-size:13px;padding-top:4px;margin-top:0}
+figcaption,#resume,summary{font-size:13px}
+}
+</style>
+<main>
+<header>
+  <div><img alt="" src="./drive.svg"><section><small>情境 12　觀察練習</small><h1>路邊車門突然開啟</h1></section></div>
+  <a href="./">開啟模擬器 <span>→</span></a>
+</header>
+<article>
+  <figure>
+    <video controls playsinline muted preload="metadata" src="screens/door-demo.webm" poster="screens/door-seat.webp" aria-label="台中駕駛模擬器第十二關無聲實錄" aria-describedby="tip"></video>
+    <img hidden src="screens/door-seat.webp" alt="紅色轎車的左側車門開啟，左側車道有來車。">
+    <figcaption><button type="button" hidden id="resume">▶ 接著播放</button><span id="tip">可直接播放整段無聲實錄，或選一個時刻定格觀察。先試著回答，再展開提示。</span><span class="step">先找出風險，再看教練提示。</span></figcaption>
+  </figure>
+  <aside>
+    <nav aria-label="選擇觀察時刻"></nav>
+    <section aria-live="polite" aria-atomic="true">
+      <h2></h2>
+      <details><summary>看教練提示</summary><p></p></details>
+    </section>
+  </aside>
+</article>
+<footer>
+  <div><a href="screens/door-demo.webm">開啟原始影片</a><a href="practice-card.pdf">新手練習卡</a></div>
+  <span>換你練習時，點左上的駕駛模式或按 M，選「情境關卡 → 挑戰 → 12」。</span>
+</footer>
+</main>
+<script src="screens/door-cues.js"></script>
+<script>
+const $=selector=>document.querySelector(selector)
+const video=$('video'), photo=$('figure>img'), tip=$('#tip')
+const cues=window.doorCues
+const scenes=[
+  [0,'準備起步','路邊有一輛停著的紅車。接近之前，你想先看哪裡？','先看紅車靠車道的這一側，再看左後方有沒有來車。播放後試著在教練提醒前，自己找到這兩個位置。','door-seat'],
+  [cues.door+.6,'車門打開','紅車的車門向哪一側打開？儀表上的車速怎麼變了？','門扇伸進你正在走的車道。這次示範先放開油門，用 S 煞車，方向保持穩定。你也可以按 F 暫停模擬，仔細看路面。','door-seat'],
+  [cues.frozen+5.4,'放大左鏡','找找鏡子裡的白車。它和你的藍車有多近？','白車已接近你的左後側。左鏡右邊緣的藍色是自己的車身。定格後按 1 就能放大左鏡，看看自己原先漏看了什麼。','door-mirror'],
+  [cues.above+1.2,'換成俯視','從上方看，如果剛剛往左躲，車身可能會靠近誰？','藍車左後方就是剛才的白車。按 V 可在同一刻切換視角，確認車門、白車和自己的相對位置。','door-above'],
+  [cues.review+2.2,'半速回看','在半速回看中，左側的白車什麼時候才進入畫面？','按播放，留意白車如何從下方接近。你可以在模擬器把回放調到 0.5 倍速，再用時間軸回到煞車那一刻。','framing-1440'],
+  [cues.passed+.8,'練習結果','你能說出這一關的三個檢查點嗎？','先減速、在門前停穩、確認車門關好後再通過。回到模擬器，試著在教練出聲前先說出你注意到的變化。','door-above']
+]
+let active=-1
+function select(i){
+  if(i===active)return
+  active=i
+  for(const [index,b] of [...$('nav').children].entries())b.setAttribute('aria-pressed',String(index===i))
+  $('h2').textContent=scenes[i][2]
+  $('details').open=false
+  $('details p').textContent=scenes[i][3]
+  if(video.hidden){photo.src='screens/'+scenes[i][4]+'.webp';photo.alt=scenes[i][1]+'的練習參考圖'}
+}
+function jump(i){
+  if(!video.hidden){
+    video.pause()
+    video.controls=false
+    $('#resume').hidden=false
+    $('#resume').textContent=i?'▶ 接著播放':'▶ 從頭播放'
+    video.currentTime=scenes[i][0]
+  }
+  select(i)
+}
+for(const [i,[t,label]] of scenes.entries()){
+  const b=document.createElement('button')
+  b.type='button'
+  b.innerHTML='<b>0:'+String(Math.floor(t)).padStart(2,'0')+'</b>'+label+'<span aria-hidden="true">↗</span>'
+  b.onclick=()=>jump(i)
+  $('nav').append(b)
+}
+const limits=[0,cues.door,cues.frozen+4,cues.above,cues.review,cues.passed]
+function follow(){
+  if(video.hidden||video.paused)return
+  select(limits.filter(t=>t<=video.currentTime).length-1)
+}
+function resumeVideo(){
+  if(video.controls||video.hidden)return
+  video.controls=true
+  $('#resume').hidden=true
+  video.play().catch(()=>{video.controls=true})
+}
+$('#resume').onclick=resumeVideo
+video.onclick=event=>{
+  if(video.controls)return
+  event.preventDefault()
+  resumeVideo()
+}
+function fallback(){
+  $('#resume').hidden=true
+  video.hidden=true
+  photo.hidden=false
+  tip.textContent='此瀏覽器無法播放錄影。請點選時刻，使用同一關卡的參考圖練習。'
+  const at=active
+  active=-1
+  select(Math.max(at,0))
+}
+video.addEventListener('error',fallback)
+video.addEventListener('timeupdate',follow)
+video.addEventListener('play',()=>{video.controls=true;$('#resume').hidden=true})
+video.addEventListener('seeked',()=>{if(!video.hidden)select(limits.filter(t=>t<=video.currentTime).length-1)})
+select(0)
+if(video.error)fallback()
+</script>
+</html>
