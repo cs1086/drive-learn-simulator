@@ -2,7 +2,7 @@
 <html lang="zh-Hant-TW">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="台中駕駛模擬器第 12 關的 46 秒實錄。選擇六個關鍵時刻，從駕駛座、左鏡和俯視畫面找出同時發生的車門與來車風險。">
+<meta name="description" content="台中駕駛模擬器第 17 關「路邊車門突然開啟」的 46 秒實錄。選擇六個關鍵時刻，從駕駛座、左鏡和俯視畫面找出同時發生的車門與來車風險。">
 <link rel="icon" type="image/svg+xml" href="./drive.svg">
 <title>路邊車門突然開啟 · 台中駕駛模擬器</title>
 <style>
@@ -65,12 +65,12 @@ figcaption,#resume,summary{font-size:13px}
 </style>
 <main>
 <header>
-  <div><img alt="" src="./drive.svg"><section><small>情境 12　觀察練習</small><h1>路邊車門突然開啟</h1></section></div>
+  <div><img alt="" src="./drive.svg"><section><small>情境 17　觀察練習</small><h1>路邊車門突然開啟</h1></section></div>
   <a href="./">開啟模擬器 <span>→</span></a>
 </header>
 <article>
   <figure>
-    <video controls playsinline muted preload="metadata" src="screens/door-demo.webm" poster="screens/door-seat.webp" aria-label="台中駕駛模擬器第十二關無聲實錄" aria-describedby="tip"></video>
+    <video controls playsinline muted preload="metadata" src="screens/door-demo.webm" poster="screens/door-seat.webp" aria-label="台中駕駛模擬器「路邊車門突然開啟」無聲實錄" aria-describedby="tip"></video>
     <img hidden src="screens/door-seat.webp" alt="紅色轎車的左側車門開啟，左側車道有來車。">
     <figcaption><button type="button" hidden id="resume">▶ 接著播放</button><span id="tip">可直接播放整段無聲實錄，或選一個時刻定格觀察。先試著回答，再展開提示。</span><span class="step">先找出風險，再看教練提示。</span></figcaption>
   </figure>
@@ -84,7 +84,7 @@ figcaption,#resume,summary{font-size:13px}
 </article>
 <footer>
   <div><a href="screens/door-demo.webm">開啟原始影片</a><a href="practice-card.pdf">新手練習卡</a></div>
-  <span>換你練習時，點左上的駕駛模式或按 M，選「情境關卡 → 挑戰 → 12」。</span>
+  <span>換你練習時，在主選單點「情境關卡」，或開車時按 M，選「挑戰 → 17」。</span>
 </footer>
 </main>
 <script src="screens/door-cues.js"></script>
@@ -95,7 +95,7 @@ const cues=window.doorCues
 const scenes=[
   [0,'準備起步','路邊有一輛停著的紅車。接近之前，你想先看哪裡？','先看紅車靠車道的這一側，再看左後方有沒有來車。播放後試著在教練提醒前，自己找到這兩個位置。','door-seat'],
   [cues.door+.6,'車門打開','紅車的車門向哪一側打開？儀表上的車速怎麼變了？','門扇伸進你正在走的車道。這次示範先放開油門，用 S 煞車，方向保持穩定。你也可以按 F 暫停模擬，仔細看路面。','door-seat'],
-  [cues.frozen+5.4,'放大左鏡','找找鏡子裡的白車。它和你的藍車有多近？','白車已接近你的左後側。左鏡右邊緣的藍色是自己的車身。定格後按 1 就能放大左鏡，看看自己原先漏看了什麼。','door-mirror'],
+  [(cues.mirror??cues.frozen+4.8)+.6,'放大左鏡','找找鏡子裡的白車。它和你的藍車有多近？','白車已接近你的左後側。左鏡右邊緣的藍色是自己的車身。定格後按 1 就能放大左鏡，看看自己原先漏看了什麼。','door-mirror'],
   [cues.above+1.2,'換成俯視','從上方看，如果剛剛往左躲，車身可能會靠近誰？','藍車左後方就是剛才的白車。按 V 可在同一刻切換視角，確認車門、白車和自己的相對位置。','door-above'],
   [cues.review+2.2,'半速回看','在半速回看中，左側的白車什麼時候才進入畫面？','按播放，留意白車如何從下方接近。你可以在模擬器把回放調到 0.5 倍速，再用時間軸回到煞車那一刻。','framing-1440'],
   [cues.passed+.8,'練習結果','你能說出這一關的三個檢查點嗎？','先減速、在門前停穩、確認車門關好後再通過。回到模擬器，試著在教練出聲前先說出你注意到的變化。','door-above']
@@ -127,7 +127,7 @@ for(const [i,[t,label]] of scenes.entries()){
   b.onclick=()=>jump(i)
   $('nav').append(b)
 }
-const limits=[0,cues.door,cues.frozen+4,cues.above,cues.review,cues.passed]
+const limits=[0,cues.door,cues.mirror??cues.frozen+4,cues.above,cues.review,cues.passed]
 function follow(){
   if(video.hidden||video.paused)return
   select(limits.filter(t=>t<=video.currentTime).length-1)
